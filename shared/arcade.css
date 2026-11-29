@@ -1,0 +1,123 @@
+/* Arcade Games pack: shared styles (extracted from the portfolio's night side) */
+.ak-back {
+  --g0: #090717;
+  --g1: #100c27;
+  --g2: #19133b;
+  --ink: #f4ecff;
+  --mute: #c4bbe0;
+  --dim: #8d84b6;
+  --lilac: #dac8f6;
+  --pink: #f4b6d1;
+  --mint: #a8e6d8;
+  --peach: #ffb98a;
+  --line: rgba(218, 200, 246, .14);
+  --line2: rgba(218, 200, 246, .3);
+  --glass: rgba(218, 200, 246, .05);
+  --glass2: rgba(218, 200, 246, .09);
+  --grad: linear-gradient(100deg, var(--lilac) 8%, var(--pink) 48%, var(--peach) 78%, var(--mint));
+  --serif: Newsreader, Georgia, "Times New Roman", serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --spring: cubic-bezier(.34, 1.56, .5, 1);
+  --bar: 74px;
+  background: var(--g0);
+  color: var(--ink);
+  font: 400 16px/1.65 var(--sans);
+}
+.ak-back ::selection { background: var(--pink); color: #1a1030; }
+.ak-back :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+.ak-back .dc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 99px; cursor: pointer; text-decoration: none;
+  font: 600 14.5px var(--sans); color: var(--ink); background: var(--glass); border: 1px solid var(--line2);
+  transition: transform .5s var(--spring), background .25s, box-shadow .3s, color .2s;
+}
+.ak-back .dc-btn:hover { transform: translateY(-4px); background: var(--glass2); }
+.ak-back .dc-btn.fill { color: #1a1030; border-color: transparent; background: linear-gradient(135deg, var(--lilac), var(--pink)); box-shadow: 0 8px 24px rgba(244, 182, 209, .25); }
+.ak-back .dc-btn.fill:hover { box-shadow: 0 14px 36px rgba(244, 182, 209, .5); background: linear-gradient(135deg, var(--lilac), var(--pink)); }
+.ak-back .dc-btn.sm { padding: 7px 14px; font-size: 13px; }
+/* arcade (lives inside the terminal window) */
+.ak-back .dc-arc { padding: 16px 18px 20px; background: radial-gradient(ellipse at 50% -10%, rgba(150, 120, 230, .18), transparent 62%), #07050f; min-height: 420px; }
+.ak-back .dc-arc-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 16px; }
+.ak-back .dc-arc-title { font: 600 12px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--pink); text-shadow: 0 0 14px rgba(244, 182, 209, .6); }
+.ak-back .dc-arc-score { font: 500 13px var(--mono); color: var(--ink); }
+.ak-back .dc-arc-best { font: 500 13px var(--mono); color: var(--mint); }
+.ak-back .dc-arc-btns { margin-left: auto; display: flex; gap: 6px; }
+.ak-back .dc-arc-btns .dc-btn { padding: 5px 14px; font: 500 12px var(--mono); }
+.ak-back .dc-arc-body { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.ak-back .dc-arc-board { position: relative; width: 100%; }
+.ak-back .dc-arc-board.is-game { width: 100%; max-width: var(--w, 420px); margin: 0 auto; }
+.ak-back .dc-arc-cv { display: block; width: 100%; height: auto; margin: 0 auto; border-radius: 18px; background: #07050f; border: 1px solid var(--line2); box-shadow: 0 0 0 1px rgba(168, 230, 216, .08), 0 0 44px rgba(150, 120, 230, .22); touch-action: none; user-select: none; -webkit-user-select: none; }
+.ak-back .dc-arc-hint { margin-top: 14px; text-align: center; font: 400 12.5px/1.5 var(--mono); color: var(--dim); }
+.ak-back .dc-arc-over { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 16px; border-radius: 18px; background: rgba(7, 5, 15, .82); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ak-back .dc-arc-big { font: 400 clamp(32px, 6vw, 44px)/1.05 var(--serif); letter-spacing: -.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 8px; }
+.ak-back .dc-arc-over p { color: var(--mute); font-size: 15px; }
+.ak-back .dc-arc-over b { color: var(--mint); }
+.ak-back .dc-arc-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+.ak-back .dc-arc-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+.ak-back .dc-arc-pick { display: grid; gap: 8px; align-content: start; text-align: left; cursor: pointer; padding: 22px; border-radius: 22px; color: var(--ink); background: var(--glass); border: 1px solid var(--line2); transition: transform .5s var(--spring), border-color .3s, background .3s; }
+.ak-back .dc-arc-pick:hover { transform: translateY(-5px); border-color: var(--pink); background: rgba(244, 182, 209, .07); }
+.ak-back .dc-arc-pick i { display: block; width: 36px; height: 36px; font-style: normal; color: var(--mint); filter: drop-shadow(0 0 8px currentColor); transition: transform .5s var(--spring); }
+.ak-back .dc-arc-pick i svg { display: block; width: 100%; height: 100%; }
+.ak-back .dc-arc-pick:hover i { transform: scale(1.14) rotate(-6deg); }
+.ak-back .dc-arc-pick:nth-child(3n+2) i { color: var(--pink); }
+.ak-back .dc-arc-pick:nth-child(3n) i { color: var(--lilac); }
+.ak-back .dc-arc-pick:nth-child(4) i { color: var(--peach); }
+.ak-back .dc-arc-pick b { font: 400 25px/1.1 var(--serif); }
+.ak-back .dc-arc-pick span { font-size: 14.5px; color: var(--mute); line-height: 1.5; }
+.ak-back .dc-arc-pick em { font: 400 12px var(--mono); color: var(--dim); font-style: normal; }
+
+/* touch pads: shown on touch devices and narrow screens */
+.ak-back .dc-arc-ctrl { display: none; }
+.ak-back .dc-arc.is-touch .dc-arc-ctrl:not([hidden]) { display: block; }
+.ak-back .dc-pad { display: grid; gap: 10px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.ak-back .dc-pad-4 { grid-template-columns: repeat(3, 66px); grid-template-areas: ". up ." "left . right" ". down ."; }
+.ak-back .dc-pad-4 .up { grid-area: up; } .ak-back .dc-pad-4 .left { grid-area: left; } .ak-back .dc-pad-4 .right { grid-area: right; } .ak-back .dc-pad-4 .down { grid-area: down; }
+.ak-back .dc-pad-1 { grid-template-columns: 1fr; width: min(100%, 340px); }
+.ak-back .dc-pad-b.jump { font: 600 16px var(--mono); letter-spacing: .24em; }
+.ak-back .dc-dx { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ak-back .dc-dx .dc-btn:disabled { opacity: .35; cursor: default; }
+.ak-back .dc-arc-ctrl:has(.dc-dx) { display: block !important; }
+.ak-back .dc-pad-2 { grid-template-columns: repeat(2, 1fr); width: min(100%, 340px); }
+.ak-back .dc-pad-b { height: 66px; border-radius: 20px; cursor: pointer; font-size: 26px; line-height: 1; color: var(--ink); background: rgba(218, 200, 246, .08); border: 1px solid var(--line2); touch-action: none; -webkit-tap-highlight-color: transparent; transition: background .12s, transform .12s; }
+.ak-back .dc-pad-b.is-down { background: var(--lilac); color: #1a1030; transform: scale(.94); }
+@media (max-width: 900px) { .ak-back .dc-arc-ctrl:not([hidden]) { display: block; } }
+
+/* memory match */
+.ak-back .dc-mem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 420px; margin: 0 auto; }
+.ak-back .dc-mem-c { aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; perspective: 700px; -webkit-tap-highlight-color: transparent; }
+.ak-back .dc-mem-c .in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+.ak-back .dc-mem-c.is-open .in { transform: rotateY(180deg); }
+.ak-back .dc-mem-c .f, .ak-back .dc-mem-c .b { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 16px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.ak-back .dc-mem-c .f { background: linear-gradient(145deg, #1d1646, #110c2b); border: 1px solid var(--line2); color: var(--dim); font: 500 22px var(--mono); }
+.ak-back .dc-mem-c:hover .f { border-color: var(--pink); }
+.ak-back .dc-mem-c .b { transform: rotateY(180deg); color: var(--c); background: rgba(218, 200, 246, .07); border: 1.5px solid var(--c); font: 600 clamp(15px, 4.2vw, 24px) var(--mono); text-shadow: 0 0 14px var(--c); }
+.ak-back .dc-mem-c.is-done .b { background: rgba(168, 230, 216, .12); box-shadow: 0 0 18px -2px var(--c); }
+
+/* retro // ARCADE title */
+.ak-back .dc-arc-title.is-retro { font: 400 15px/1 'Press Start 2P', var(--mono); letter-spacing: .04em; text-transform: none; color: var(--mint); text-shadow: none; display: inline-flex; align-items: center; padding: 6px 0; }
+.ak-back .dc-arc-title.is-retro span { display: inline-flex; }
+.ak-back .dc-arc-title.is-retro i { font-style: normal; display: inline-block; animation: dc-wave 1.8s ease-in-out infinite, dc-hue 6s linear infinite; animation-delay: calc(var(--i) * 110ms), calc(var(--i) * -400ms); text-shadow: 0 0 9px currentColor; }
+.ak-back .dc-arc-title.is-retro::after { content: ""; width: 9px; height: 15px; margin-left: 6px; background: var(--pink); box-shadow: 0 0 10px var(--pink); animation: dc-blink 1s steps(1) infinite; }
+@keyframes dc-wave { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
+@keyframes dc-hue { 0% { color: var(--mint); } 33% { color: var(--lilac); } 66% { color: var(--pink); } 100% { color: var(--mint); } }
+@keyframes dc-blink { 50% { opacity: 0; } }
+
+/* terminal ARCADE button: little animated game-pad chip */
+.ak-back .dc-btn.dc-arcbtn { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px 5px 10px; border-color: transparent; color: var(--mint); background: linear-gradient(#0d0a20, #0d0a20) padding-box, conic-gradient(from var(--a, 0deg), var(--mint), var(--lilac), var(--pink), var(--peach), var(--mint)) border-box; border: 1.5px solid transparent; animation: dc-spin 3.2s linear infinite; box-shadow: 0 0 16px -4px rgba(168, 230, 216, .55); }
+.ak-back .dc-btn.dc-arcbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: dc-pad 2.6s ease-in-out infinite; transform-origin: 50% 70%; }
+.ak-back .dc-btn.dc-arcbtn svg circle { fill: currentColor; stroke: none; }
+.ak-back .dc-btn.dc-arcbtn b { font: 400 9.5px/1 'Press Start 2P', var(--mono); letter-spacing: .04em; }
+.ak-back .dc-btn.dc-arcbtn i { width: 6px; height: 10px; background: var(--pink); box-shadow: 0 0 8px var(--pink); animation: dc-blink 1s steps(1) infinite; }
+.ak-back .dc-btn.dc-arcbtn:hover { transform: translateY(-2px) scale(1.04); color: #fff; background: linear-gradient(#1b1440, #1b1440) padding-box, conic-gradient(from var(--a, 0deg), var(--mint), var(--lilac), var(--pink), var(--peach), var(--mint)) border-box; }
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes dc-spin { to { --a: 360deg; } }
+@keyframes dc-pad { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-14deg) scale(1.1); } 86% { transform: rotate(12deg) scale(1.1); } 94% { transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .ak-back .dc-arc-title.is-retro i, .ak-back .dc-btn.dc-arcbtn, .ak-back .dc-btn.dc-arcbtn svg, .ak-back .dc-btn.dc-arcbtn i, .ak-back .dc-arc-title.is-retro::after { animation: none; } }
+.ak-back .dc-btn.dc-snd.is-off { opacity: .55; text-decoration: line-through; }
+
+@media (max-width: 720px) {
+  .ak-back .dc-arc { padding: 14px 12px 18px; }
+  .ak-back .dc-arc-menu { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ak-back .dc-arc-title.is-retro { font-size: 12px; }
+}
