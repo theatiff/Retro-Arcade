@@ -119,6 +119,7 @@
     cv.c.setAttribute('aria-label', 'Snake game board');
     board.appendChild(cv.c);
     var body, prevBody = [], dir, queue, food, score, step, acc, over, paused, tPulse = 0, flash = 0, sparks = [], lastSpark = 0;
+<<<<<<< HEAD
     var MAXL = 10, level = 1, eaten = 0, levelStartScore = 0, walls = [], wallLayer = null, result = '';
 
     /* levels: same board, new wall layouts, a food target to clear each one and a faster start.
@@ -161,6 +162,16 @@
     function placeFood() {
       var free = [];
       for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) if (!walls[y * N + x] && !body.some(function (b) { return b.x === x && b.y === y; })) free.push({ x: x, y: y });
+=======
+
+    function reset() {
+      body = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }]; prevBody = body.map(function (b) { return { x: b.x, y: b.y }; }); sparks = []; dir = { x: 1, y: 0 }; queue = []; score = 0; step = 130; acc = 0; over = false; paused = false;
+      placeFood(); api.hud('Score 0', 'Best ' + (api.best() || 0));
+    }
+    function placeFood() {
+      var free = [];
+      for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) if (!body.some(function (b) { return b.x === x && b.y === y; })) free.push({ x: x, y: y });
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
       food = free.length ? free[(Math.random() * free.length) | 0] : null;
     }
     function turn(dx, dy) {
@@ -174,6 +185,7 @@
       var h = { x: body[0].x + dir.x, y: body[0].y + dir.y };
       var eat = food && h.x === food.x && h.y === food.y;
       var tail = eat ? 0 : 1;                                                                    // the tail cell is free as the snake moves on
+<<<<<<< HEAD
       if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || walls[h.y * N + h.x] || body.slice(0, body.length - tail).some(function (b) { return b.x === h.x && b.y === h.y; })) {
         over = true; flash = 1; result = 'crash'; burst(body[0].x * CELL + CELL / 2, body[0].y * CELL + CELL / 2, PAL.pink, 26); api.over(score, 'Crashed on level ' + level + ' · ' + score + ' pts', { again: 'Retry level' }); return;
       }
@@ -182,6 +194,13 @@
         if (eaten >= target(level) || !food) { over = true; result = level >= MAXL ? 'win' : 'next'; for (var bi = 0; bi < 3; bi++) burst(rnd(40, N * CELL - 40), rnd(40, N * CELL - 40), bi % 2 ? PAL.lilac : PAL.mint, 18);
           if (result === 'win') api.over(score, 'All ' + MAXL + ' levels cleared · ' + score + ' pts', { title: 'Perfect run!', again: 'Start over' });
           else api.over(score, 'Level ' + level + ' cleared · ' + score + ' pts', { title: 'Level ' + level + ' cleared!', again: 'Next: level ' + (level + 1) }); } }
+=======
+      if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || body.slice(0, body.length - tail).some(function (b) { return b.x === h.x && b.y === h.y; })) {
+        over = true; flash = 1; burst(body[0].x * CELL + CELL / 2, body[0].y * CELL + CELL / 2, PAL.pink, 26); api.over(score); return;
+      }
+      body.unshift(h);
+      if (eat) { SFX.play('eat'); burst(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, PAL.pink, 14); score++; step = Math.max(62, step - 3); placeFood(); api.hud('Score ' + score, 'Best ' + Math.max(score, api.best() || 0)); if (!food) { over = true; api.over(score); } }
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
       else body.pop();
     }
     function burst(x, y, col, n) {
@@ -196,7 +215,10 @@
         var sh = .05 + (Math.sin(tPulse / 900 + x * .5 + y * .35) + 1) * .018;
         ctx.fillStyle = 'rgba(168,230,216,' + sh + ')'; rrect(ctx, x * CELL + G / 2, y * CELL + G / 2, SZ, SZ, 4); ctx.fill();
       }
+<<<<<<< HEAD
       if (wallLayer) ctx.drawImage(wallLayer.c, 0, 0, cv.w, cv.h);
+=======
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
       /* food: a glowing pink square that pulses */
       if (food) {
         var fp = 1 + Math.sin(tPulse / 140) * .09, fs = SZ * fp, fx = food.x * CELL + CELL / 2, fy = food.y * CELL + CELL / 2;
@@ -254,7 +276,11 @@
 
     reset();
     return {
+<<<<<<< HEAD
       hint: touchy ? 'Swipe on the board or use the pad. Eat the pink dots to clear each level; avoid walls and yourself.' : 'Arrow keys or WASD to steer. P pauses. Eat the pink dots to clear each level; avoid walls and yourself.',
+=======
+      hint: touchy ? 'Swipe on the board or use the pad. Eat the pink dots, avoid walls and yourself.' : 'Arrow keys or WASD to steer. P pauses. Eat the pink dots, avoid walls and yourself.',
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
       update: function (dt) { if (over || paused) { draw(dt); return; } acc += dt; var guard = 0; while (acc >= step && guard++ < 5) { acc -= step; tick(); if (over) break; } draw(dt); },
       key: function (e) {
         var k = e.key.toLowerCase();
@@ -263,7 +289,11 @@
         else if (k === 'arrowleft' || k === 'a') turn(-1, 0); else if (k === 'arrowright' || k === 'd') turn(1, 0); else return false;
         return true;
       },
+<<<<<<< HEAD
       restart: function () { if (result === 'next') level++; else if (result === 'crash') score = levelStartScore; else { level = 1; score = 0; } startLevel(); },
+=======
+      restart: reset,
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
       setPaused: function (p) { paused = p; },
       destroy: function () { /* canvas is removed with the board */ }
     };
@@ -854,21 +884,33 @@
     var cv = makeCanvas(360, 360), ctx = cv.ctx;
     cv.c.setAttribute('aria-label', 'Dotrix board');
     board.appendChild(cv.c);
+<<<<<<< HEAD
     var level, n, k, cs, dotAt, ends, paths, owner, active, solved, cleared, lastCell, flashC = -1, warnUntil = 0, warnTimer = 0;
+=======
+    var level, n, k, cs, dotAt, ends, paths, owner, active, solved, cleared, lastCell, flashC = -1;
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
 
     function size(lv) { return lv <= 6 ? 5 : lv <= 14 ? 6 : lv <= 22 ? 7 : 8; }
     function colors(lv) { return lv <= 6 ? 3 + Math.ceil(lv / 3) : lv <= 14 ? 4 + Math.ceil((lv - 6) / 4) : lv <= 22 ? 5 + Math.ceil((lv - 14) / 4) : 6 + Math.ceil((lv - 22) / 4); }
 
+<<<<<<< HEAD
     /* A puzzle is built by growing k disjoint paths until they cover EVERY cell of the grid, so a full
        solution (all pairs linked, no empty cell) always exists. Seeded: the same level is always the same puzzle. */
     function generate(lv) {
       var r = rng(lv * 104729 + 7), N = size(lv), K = Math.min(8, colors(lv)), tries = 0;
       function nb(cell, own) { var x = cell % N, y = (cell / N) | 0, out = []; if (x > 0 && own[cell - 1] < 0) out.push(cell - 1); if (x < N - 1 && own[cell + 1] < 0) out.push(cell + 1); if (y > 0 && own[cell - N] < 0) out.push(cell - N); if (y < N - 1 && own[cell + N] < 0) out.push(cell + N); return out; }
       while (tries++ < 1500) {
+=======
+    /* a puzzle is built by growing k disjoint paths across the grid, so it always has a solution */
+    function generate(lv) {
+      var r = rng(lv * 104729 + 7), N = size(lv), K = Math.min(8, colors(lv)), tries = 0, best = null;
+      while (tries++ < 300) {
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
         var own = [], pth = [], i, c;
         for (i = 0; i < N * N; i++) own[i] = -1;
         for (c = 0; c < K; c++) { var cell; do { cell = (r() * N * N) | 0; } while (own[cell] >= 0); own[cell] = c; pth.push([cell]); }
         var progress = true;
+<<<<<<< HEAD
         while (progress) {
           progress = false;
           var order = []; for (c = 0; c < K; c++) order.push(c);
@@ -905,6 +947,26 @@
       var out = [], per = Math.floor(snake.length / K), extra = snake.length - per * K, at = 0;
       for (c = 0; c < K; c++) { var len = per + (c < extra ? 1 : 0); out.push(snake.slice(at, at + len)); at += len; }
       return { N: N, paths: out };
+=======
+        function freeNb(cell) { var x = cell % N, y = (cell / N) | 0, out = []; if (x > 0 && own[cell - 1] < 0) out.push(cell - 1); if (x < N - 1 && own[cell + 1] < 0) out.push(cell + 1); if (y > 0 && own[cell - N] < 0) out.push(cell - N); if (y < N - 1 && own[cell + N] < 0) out.push(cell + N); return out; }
+        while (progress) {
+          progress = false;
+          var order = []; for (c = 0; c < K; c++) order.push(c);
+          order.sort(function () { return r() - .5; });
+          for (var oi = 0; oi < order.length; oi++) {
+            c = order[oi]; var p = pth[c], head = r() < .5, endCell = head ? p[0] : p[p.length - 1], opts = freeNb(endCell);
+            if (!opts.length) { endCell = head ? p[p.length - 1] : p[0]; head = !head; opts = freeNb(endCell); }
+            if (!opts.length) continue;
+            opts.sort(function (a, b) { return freeNb(a).length - freeNb(b).length + (r() - .5) * 1.4; });
+            var nx = opts[0]; own[nx] = c; if (head) p.unshift(nx); else p.push(nx); progress = true;
+          }
+        }
+        var ok = pth.every(function (p) { return p.length >= 3; }), left = own.filter(function (o) { return o < 0; }).length;
+        if (ok && left <= Math.ceil(N * N * .1)) return { N: N, paths: pth };
+        if (ok && (!best || left < best.left)) best = { N: N, paths: pth, left: left };
+      }
+      return best || { N: N, paths: [[0, 1, 2], [N, N + 1, N + 2]] };
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
     }
     function load(lv) {
       level = lv; var g = generate(lv); n = g.N; k = g.paths.length; cs = cv.w / n;
@@ -915,6 +977,7 @@
     }
     function done(c) { var p = paths[c]; return p.length > 1 && dotAt[p[0]] === c && dotAt[p[p.length - 1]] === c; }
     function linked() { var m = 0; for (var c = 0; c < k; c++) if (done(c)) m++; return m; }
+<<<<<<< HEAD
     /* the rules, checked as one: every pair runs from its own dot to its twin, each step is one square up/down/left/right
        (no diagonals, no jumps), no square is used twice, nothing runs through a foreign dot, and EVERY square of the grid is filled */
     function validate() {
@@ -931,6 +994,9 @@
       return { ok: ok && filled === total, filled: filled, total: total };
     }
     function hud() { var v = validate(); api.hud('Level ' + level + ' · ' + linked() + '/' + k + ' linked · ' + v.filled + '/' + v.total + ' filled', 'Cleared ' + (api.best() || 0)); refreshNav(); }
+=======
+    function hud() { api.hud('Level ' + level + ' · ' + linked() + '/' + k + ' linked', 'Cleared ' + (api.best() || 0)); refreshNav(); }
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
     function clearPath(c) { paths[c].forEach(function (cell) { owner[cell] = -1; }); paths[c] = []; }
     function truncate(c, cell) { var p = paths[c], i = p.indexOf(cell); if (i < 0) return; for (var j = i + 1; j < p.length; j++) owner[p[j]] = -1; p.length = i + 1; }
     function cutFrom(c, cell) { var p = paths[c], i = p.indexOf(cell); if (i < 0) return; for (var j = i; j < p.length; j++) owner[p[j]] = -1; p.length = i; }
@@ -967,17 +1033,24 @@
     }
     function finish() {
       active = -1;
+<<<<<<< HEAD
       var v = validate();
       if (!solved && v.ok) {
+=======
+      if (!solved && linked() === k) {
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
         solved = true; draw();
         var last = level >= DOTRIX_LEVELS;
         api.over(level, last ? 'All ' + DOTRIX_LEVELS + ' levels cleared. Brilliant.' : 'Level ' + level + ' cleared.', { title: last ? 'You did it!' : 'Level cleared!', again: last ? 'Start over' : 'Next level' });
       }
+<<<<<<< HEAD
       else if (!solved && linked() === k && v.filled < v.total) {
         /* every pair is linked but some squares are still empty: the level stays open and the empty squares flash */
         warnUntil = performance.now() + 1600; SFX.play('cut', 120);
         clearTimeout(warnTimer); warnTimer = setTimeout(function () { draw(); }, 1650);
       }
+=======
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
       draw(); hud();
     }
     cv.c.addEventListener('pointerdown', function (e) { try { cv.c.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ } begin(cellAt(e)); });
@@ -997,11 +1070,14 @@
           ctx.beginPath(); p.forEach(function (cell, j) { var px = (cell % n + .5) * cs, py = ((cell / n | 0) + .5) * cs; if (j) ctx.lineTo(px, py); else ctx.moveTo(px, py); }); ctx.stroke(); ctx.restore();
         }
       }
+<<<<<<< HEAD
       if (warnUntil > performance.now()) {
         ctx.save(); ctx.strokeStyle = '#ff8fa0'; ctx.shadowColor = '#ff8fa0'; ctx.shadowBlur = 10; ctx.lineWidth = 2;
         for (i = 0; i < n * n; i++) if (owner[i] < 0) { x = i % n; y = (i / n) | 0; ctx.strokeRect(x * cs + 4, y * cs + 4, cs - 8, cs - 8); }
         ctx.restore();
       }
+=======
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
       for (c = 0; c < k; c++) ends[c].forEach(function (cell) {
         var col = DOT_COLS[c % DOT_COLS.length], px = (cell % n + .5) * cs, py = ((cell / n | 0) + .5) * cs;
         ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 16; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, cs * (done(c) ? .27 : .31), 0, 6.2832); ctx.fill(); ctx.restore();
@@ -1020,7 +1096,11 @@
 
     load(Math.min(DOTRIX_LEVELS, (api.best() || 0) + 1));
     return {
+<<<<<<< HEAD
       hint: (touchy ? 'Drag' : 'Drag with the mouse') + ' from a dot to its twin. Paths cannot cross: drawing over another colour cuts it. Link every pair and fill every square to clear the level.',
+=======
+      hint: (touchy ? 'Drag' : 'Drag with the mouse') + ' from a dot to its twin. Paths cannot cross: drawing over another colour cuts it. Link every pair to clear the level.',
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
       update: function () { /* redraws on input only */ },
       key: function () { return false; },
       restart: function () { if (solved) load(level >= DOTRIX_LEVELS ? 1 : level + 1); else load(level); },
@@ -1039,7 +1119,11 @@
     dotrix: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="2.8" fill="currentColor"/><circle cx="25" cy="25" r="2.8" fill="currentColor"/><path d="M7 7h11v18h7"/></svg>'
   };
   var GAMES = {
+<<<<<<< HEAD
     snake: { name: 'Snake', icon: ICON.snake, blurb: 'Classic snake, neon style. 10 levels of new walls.', make: snakeGame, higherBetter: true, fmt: function (b) { return b + ' pts'; } },
+=======
+    snake: { name: 'Snake', icon: ICON.snake, blurb: 'Classic snake, neon style. Eat, grow, do not crash.', make: snakeGame, higherBetter: true, fmt: function (b) { return b + ' pts'; } },
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
     shooter: { name: 'Space Shooter', icon: ICON.shooter, blurb: 'Blast the incoming rocks. Three hearts, rising speed.', make: shooterGame, higherBetter: true, fmt: function (b) { return b + ' pts'; } },
     memory: { name: 'Memory Match', icon: ICON.memory, blurb: 'Find the matching tech pairs in the fewest moves.', make: memoryGame, higherBetter: false, fmt: function (b) { return b + ' moves'; } },
     maze: { name: 'Neon-Maze', icon: ICON.maze, blurb: 'Eat every dot, dodge the ghosts. Endless levels.', make: mazeGame, higherBetter: true, fmt: function (b) { return b + ' pts'; } },

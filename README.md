@@ -4,7 +4,11 @@ Six neon browser games from the Developer Core side of my portfolio, packaged so
 
 | Folder | Game | Idea |
 |---|---|---|
+<<<<<<< HEAD
 | `snake/` | Snake | Square-cell neon snake, 10 levels |
+=======
+| `snake/` | Snake | Square-cell neon snake |
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
 | `space-shooter/` | Space Shooter | Auto-fire dart ship vs falling rocks |
 | `memory-match/` | Memory Match | 8 tech pairs, fewest moves wins |
 | `neon-maze/` | Neon-Maze | Pac-man style, endless levels |
@@ -48,4 +52,29 @@ Wrap it in an element with class `ak-back` and include `shared/arcade.css`. Pass
 - Best scores are stored in your browser (`localStorage` keys `dc_arcade_best` and `dc_arcade_mute`). Clear site data to reset them.
 - Games pause automatically when you switch tabs or scroll away.
 
+<<<<<<< HEAD
 &copy; 2026 Atif Khan. All rights reserved.
+=======
+ ## License
+
+This project is licensed under the Apache License 2.0. You are free to use, modify, and distribute this project according to the license terms.
+
+See the [LICENSE](LICENSE) and [NOTICE](NOTICE) files for details.
+
+## Author
+
+**Atif Khan**
+Specialization in Artificial Intelligence and Machine Learning
+
+## Find Me Online
+For questions, suggestions, or feedback, feel free to connect with me.
+
+* **Portfolio:** [Webspace](https://theatif.pages.dev/)
+* **GitHub:** [Atif Khan](https://github.com/theatiff/)
+
+## Disclaimer
+
+## Disclaimer
+
+This website is created for entertainment and educational purposes. All games are provided as-is. Game names, trademarks, and third-party assets belong to their respective owners.
+>>>>>>> d3e710e130e29d257aba161a59059eed36d9fc06
